@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>海王潜力性格测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2980, #26d0ce);
+            color: #fff;
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: url('data:image/svg+xml;utf8,<svg viewBox="0 0 1200 120" xmlns="http://www.w3.org/2000/svg" fill="%23ffffff22"><path d="M0 0v46.29c47.79 22.2 103.59 32.17 158 28 70.36-5.37 136.33-33.31 206.8-37.5 73.84-4.36 147.54 16.88 218.2 35.26 69.27 18 138.3 24.88 209.4 13.08 36.15-6 69.85-17.84 104.45-29.34C989.49 25 1113-14.29 1200 52.47V0z" /></svg>');
+            background-size: 1200px 100px;
+            animation: wave 12s linear infinite;
+        }
+        
+        .wave:nth-child(2) {
+            bottom: 10px;
+            opacity: 0.5;
+            animation: wave 10s linear infinite;
+        }
+        
+        .wave:nth-child(3) {
+            bottom: 15px;
+            opacity: 0.3;
+            animation: wave 15s linear infinite;
+        }
+        
+        @keyframes wave {
+            0% { background-position-x: 0; }
+            100% { background-position-x: 1200px; }
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+        }
+        
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .test-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 0.5s ease;
+        }
+        
+        .question {
+            margin-bottom: 30px;
+            display: none;
+        }
+        
+        .question.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .question-text {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        
+        .options {
+            display: grid;
+            gap: 15px;
+        }
+        
+        .option {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+        
+        .option:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: translateY(-3px);
+        }
+        
+        .option.selected {
+            background: rgba(79, 172, 254, 0.4);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.3);
+        }
+        
+        .option-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        button {
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            border: none;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+        
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.6);
+        }
+        
+        button:disabled {
+            background: rgba(255, 255, 255, 0.2);
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        
+        .result {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .result.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .result-title {
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .result-score {
+            font-size: 4rem;
+            font-weight: bold;
+            margin: 20px 0;
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .result-description {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .level-bar {
+            height: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            margin: 30px 0;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .level-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #4facfe, #00f2fe);
+            border-radius: 10px;
+            width: 0%;
+            transition: width 1.5s ease;
+        }
+        
+        .level-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .restart-btn {
+            margin-top: 20px;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+        
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .test-container {
+                padding: 20px;
+            }
+            
+            .question-text {
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="wave"></div>
+    <div class="wave"></div>
+    <div class="wave"></div>
+    
+    <div class="container">
+        <header>
+            <h1>海王潜力性格测试</h1>
+            <p class="subtitle">测测你是否具备"海王"的潜质</p>
+        </header>
+        
+        <div class="test-container">
+            <div class="progress-bar">
+                <div class="progress" id="progress"></div>
+            </div>
+            
+            <div class="question active" id="question-1">
+                <h2 class="question-text">1. 当你在社交场合遇到多个感兴趣的异性时，你的第一反应是？</h2>
+                <div class="options">
+                    <div class="option" data-value="3">
+                        <span class="option-number">A</span>
+                        尝试与所有人建立联系，看看谁对我最感兴趣
+                    </div>
+                    <div class="option" data-value="2">
+                        <span class="option-number">B</span>
+                        选择其中一两个最吸引我的人深入交流
+                    </div>
+                    <div class="option" data-value="1">
+                        <span class="option-number">C</span>
+                        只专注于与一个人建立联系
+                    </div>
+                    <div class="option" data-value="0">
+                        <span class="option-number">D</span>
+                        有些紧张，不太敢主动接触
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question" id="question-2">
+                <h2 class="question-text">2. 你如何处理与异性的暧昧关系？</h2>
+                <div class="options">
+                    <div class="option" data-value="3">
+                        <span class="option-number">A</span>
+                        同时保持多个暧昧关系，享受被关注的感觉
+                    </div>
+                    <div class="option" data-value="2">
+                        <span class="option-number">B</span>
+                        可能会同时接触几个人，但最终会选择其中一个
+                    </div>
+                    <div class="option" data-value="1">
+                        <span class="option-number">C</span>
+                        一次只与一个人保持暧昧关系
+                    </div>
+                    <div class="option" data-value="0">
+                        <span class="option-number">D</span>
+                        尽量避免暧昧关系，喜欢明确的关系
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question" id="question-3">
+                <h2 class="question-text">3. 当你已经在一段关系中，但遇到更有吸引力的异性时，你会？</h2>
+                <div class="options">
+                    <div class="option" data-value="3">
+                        <span class="option-number">A</span>
+                        主动接近并尝试建立联系，同时维持现有关系
+                    </div>
+                    <div class="option" data-value="2">
+                        <span class="option-number">B</span>
+                        会心动但会克制自己，除非现有关系出现问题
+                    </div>
+                    <div class="option" data-value="1">
+                        <span class="option-number">C</span>
+                        保持距离，专注于现有关系
+                    </div>
+                    <div class="option" data-value="0">
+                        <span class="option-number">D</span>
+                        根本不会考虑，完全忠诚于现有关系
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question" id="question-4">
+                <h2 class="question-text">4. 你如何看待承诺和长期关系？</h2>
+                <div class="options">
+                    <div class="option" data-value="3">
+                        <span class="option-number">A</span>
+                        觉得承诺是一种束缚，更喜欢自由的关系状态
+                    </div>
+                    <div class="option" data-value="2">
+                        <span class="option-number">B</span>
+                        不排斥承诺，但需要很长时间才能确定关系
+                    </div>
+                    <div class="option" data-value="1">
+                        <span class="option-number">C</span>
+                        期待稳定的长期关系，但会谨慎选择
+                    </div>
+                    <div class="option" data-value="0">
+                        <span class="option-number">D</span>
+                        非常重视承诺，一旦确定关系就会全心投入
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question" id="question-5">
+                <h2 class="question-text">5. 你在社交媒体上如何与异性互动？</h2>
+                <div class="options">
+                    <div class="option" data-value="3">
+                        <span class="option-number">A</span>
+                        频繁点赞、评论多个异性的动态，保持广泛联系
+                    </div>
+                    <div class="option" data-value="2">
+                        <span class="option-number">B</span>
+                        有选择地与一些异性互动，但不会太过频繁
+                    </div>
+                    <div class="option" data-value="1">
+                        <span class="option-number">C</span>
+                        主要与熟悉的朋友互动，很少主动联系陌生人
+                    </div>
+                    <div class="option" data-value="0">
+                        <span class="option-number">D</span>
+                        很少在社交媒体上与异性互动，更倾向于现实交流
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question" id="question-6">
+                <h2 class="question-text">6. 当你结束一段关系后，通常需要多长时间开始新的感情？</h2>
+                <div class="options">
+                    <div class="option" data-value="3">
+                        <span class="option-number">A</span>
+                        几乎不需要时间，可能已经有备选对象
+                    </div>
+                    <div class="option" data-value="2">
+                        <span class="option-number">B</span>
+                        几周到一个月，不会让自己空窗太久
+                    </div>
+                    <div class="option" data-value="1">
+                        <span class="option-number">C</span>
+                        几个月到半年，需要时间调整和反思
+                    </div>
+                    <div class="option" data-value="0">
+                        <span class="option-number">D</span>
+                        很长时间，需要完全走出上一段感情才会考虑新的
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question" id="question-7">
+                <h2 class="question-text">7. 你如何描述自己的情感需求？</h2>
+                <div class="options">
+                    <div class="option" data-value="3">
+                        <span class="option-number">A</span>
+                        需要来自多个人的关注和欣赏来满足
+                    </div>
+                    <div class="option" data-value="2">
+                        <span class="option-number">B</span>
+                        喜欢被关注，但也能从单一关系中获得满足
+                    </div>
+                    <div class="option" data-value="1">
+                        <span class="option-number">C</span>
+                        只需要一个深度的情感连接就能满足
+                    </div>
+                    <div class="option" data-value="0">
+                        <span class="option-number">D</span>
+                        情感需求较低，更注重个人空间和独立性
+                    </div>
+                </div>
+            </div>
+            
+            <div class="question" id="question-8">
+                <h2 class="question-text">8. 当异性对你表现出明显好感时，你的反应是？</h2>
+                <div class="options">
+                    <div class="option" data-value="3">
+                        <span class="option-number">A</span>
+                        享受这种感觉，即使不打算发展关系也会保持暧昧
+                    </div>
+                    <div class="option" data-value="2">
+                        <span class="option-number">B</span>
+                        如果对方有吸引力会回应，否则会礼貌保持距离
+                    </div>
+                    <div class="option" data-value="1">
+                        <span class="option-number">C</span>
+                        如果不感兴趣会明确表示，避免误会
+                    </div>
+                    <div class="option" data-value="0">
+                        <span class="option-number">D</span>
+                        可能会感到不自在，不知道如何应对
+                    </div>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <button id="prev-btn" disabled>上一题</button>
+                <button id="next-btn">下一题</button>
+            </div>
+        </div>
+        
+        <div class="result" id="result">
+            <h2 class="result-title">你的测试结果</h2>
+            <div class="result-score" id="score">0</div>
+            <div class="result-description" id="description"></div>
+            
+            <div class="level-bar">
+                <div class="level-fill" id="level-fill"></div>
+            </div>
+            <div class="level-labels">
+                <span>纯情专一</span>
+                <span>轻度海王</span>
+                <span>中度海王</span>
+                <span>海王本尊</span>
+            </div>
+            
+            <button class="restart-btn" id="restart-btn">重新测试</button>
+        </div>
+        
+        <footer>
+            <p>本测试仅供娱乐，请勿过于认真对待结果</p>
+            <p>© 2023 海王潜力性格测试</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const questions = document.querySelectorAll('.question');
+            const options = document.querySelectorAll('.option');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const progressBar = document.getElementById('progress');
+            const resultSection = document.getElementById('result');
+            const scoreElement = document.getElementById('score');
+            const descriptionElement = document.getElementById('description');
+            const levelFill = document.getElementById('level-fill');
+            const restartBtn = document.getElementById('restart-btn');
+            
+            let currentQuestion = 0;
+            let scores = new Array(questions.length).fill(0);
+            const totalQuestions = questions.length;
+            
+            // 更新进度条
+            function updateProgress() {
+                const progress = ((currentQuestion + 1) / totalQuestions) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            // 显示当前问题
+            function showQuestion(index) {
+                questions.forEach((question, i) => {
+                    question.classList.toggle('active', i === index);
+                });
+                
+                prevBtn.disabled = index === 0;
+                nextBtn.disabled = !isOptionSelected(index);
+                
+                if (index === totalQuestions - 1) {
+                    nextBtn.textContent = '查看结果';
+                } else {
+                    nextBtn.textContent = '下一题';
+                }
+                
+                updateProgress();
+            }
+            
+            // 检查当前问题是否有选项被选中
+            function isOptionSelected(index) {
+                const currentOptions = questions[index].querySelectorAll('.option');
+                return Array.from(currentOptions).some(option => option.classList.contains('selected'));
+            }
+            
+            // 选项点击事件
+            options.forEach(option => {
+                option.addEventListener('click', function() {
+                    const question = this.closest('.question');
+                    const questionIndex = Array.from(questions).indexOf(question);
+                    
+                    // 取消同一问题中其他选项的选中状态
+                    question.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // 选中当前选项
+                    this.classList.add('selected');
+                    
+                    // 保存分数
+                    scores[questionIndex] = parseInt(this.getAttribute('data-value'));
+                    
+                    // 启用下一题按钮
+                    nextBtn.disabled = false;
+                });
+            });
+            
+            // 上一题按钮事件
+            prevBtn.addEventListener('click', function() {
+                if (currentQuestion > 0) {
+                    currentQuestion--;
+                    showQuestion(currentQuestion);
+                }
+            });
+            
+            // 下一题按钮事件
+            nextBtn.addEventListener('click', function() {
+                if (currentQuestion < totalQuestions - 1) {
+                    currentQuestion++;
+                    showQuestion(currentQuestion);
+                } else {
+                    // 显示结果
+                    showResult();
+                }
+            });
+            
+            // 显示结果
+            function showResult() {
+                const totalScore = scores.reduce((sum, score) => sum + score, 0);
+                const maxScore = totalQuestions * 3;
+                const percentage = (totalScore / maxScore) * 100;
+                
+                scoreElement.textContent = totalScore;
+                
+                // 根据分数设置描述
+                let description = '';
+                if (percentage < 25) {
+                    description = '你是一个纯情专一的人，对待感情非常认真和忠诚。你在关系中注重深度连接，不轻易开始也不轻易结束一段感情。你的伴侣可以完全信任你，你值得拥有一段稳定而美好的关系。';
+                } else if (percentage < 50) {
+                    description = '你对待感情比较谨慎，虽然有时会欣赏多个异性，但通常会保持适当的界限。你可能会在确定关系前接触不同的人，但一旦做出承诺就会认真对待。';
+                } else if (percentage < 75) {
+                    description = '你具备一定的"海王"潜质，享受被关注和欣赏的感觉。你可能会同时与多个异性保持联系，但通常不会故意欺骗或伤害他人。你需要警惕自己不要陷入过度追求新鲜感的陷阱。';
+                } else {
+                    description = '你具有明显的"海王"特质，擅长与多个异性同时保持联系，享受被关注和追求的感觉。你可能难以对单一关系做出长期承诺，更喜欢自由的情感状态。请注意，这种行为可能会伤害他人，也可能会让你错失真正深入的情感连接。';
+                }
+                
+                descriptionElement.textContent = description;
+                
+                // 更新等级条
+                setTimeout(() => {
+                    levelFill.style.width = `${percentage}%`;
+                }, 100);
+                
+                // 隐藏测试部分，显示结果部分
+                document.querySelector('.test-container').style.display = 'none';
+                resultSection.classList.add('active');
+            }
+            
+            // 重新测试按钮事件
+            restartBtn.addEventListener('click', function() {
+                // 重置所有状态
+                currentQuestion = 0;
+                scores = new Array(questions.length).fill(0);
+                
+                // 清除所有选项的选中状态
+                options.forEach(option => {
+                    option.classList.remove('selected');
+                });
+                
+                // 显示测试部分，隐藏结果部分
+                document.querySelector('.test-container').style.display = 'block';
+                resultSection.classList.remove('active');
+                
+                // 重置进度条
+                progressBar.style.width = '0%';
+                
+                // 显示第一个问题
+                showQuestion(0);
+            });
+            
+            // 初始化显示第一个问题
+            showQuestion(0);
+        });
+    </script>
+</body>
+</html>
